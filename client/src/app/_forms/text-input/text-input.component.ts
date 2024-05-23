@@ -4,7 +4,8 @@ import { ControlValueAccessor, NgControl } from '@angular/forms';
 @Component({
   selector: 'app-text-input',
   templateUrl: './text-input.component.html',
-  styleUrls: ['./text-input.component.less']
+  styleUrls: ['./text-input.component.less'],
+  standalone: true
 })
 export class TextInputComponent implements ControlValueAccessor {
   @Input() label: string;

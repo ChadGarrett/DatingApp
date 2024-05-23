@@ -2,11 +2,20 @@ import { Component, OnInit } from '@angular/core';
 import { User } from './models/User';
 import { AccountService } from './_services/account.service';
 import { PresenceService } from './_services/presence.service';
+import { NgxSpinnerModule } from 'ngx-spinner';
+import { RouterOutlet } from '@angular/router';
+import { NavComponent } from './nav/nav.component';
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
-  styleUrls: ['./app.component.less']
+  styleUrls: ['./app.component.less'],
+  standalone: true,
+  imports: [
+    NgxSpinnerModule,
+    RouterOutlet,
+    NavComponent,
+  ],
 })
 export class AppComponent implements OnInit {
   title = 'The Dating App';

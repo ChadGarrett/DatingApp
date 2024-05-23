@@ -1,11 +1,14 @@
 import { Component, EventEmitter, Input, OnInit } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { BsModalRef } from 'ngx-bootstrap/modal';
 import { User } from 'src/app/models/User';
 
 @Component({
   selector: 'app-roles-modal',
   templateUrl: './roles-modal.component.html',
-  styleUrls: ['./roles-modal.component.less']
+  styleUrls: ['./roles-modal.component.less'],
+  standalone: true,
+  imports: [FormsModule]
 })
 export class RolesModalComponent implements OnInit {
   @Input() updateSelectedRoles = new EventEmitter();

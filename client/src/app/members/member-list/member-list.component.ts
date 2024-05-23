@@ -7,11 +7,14 @@ import { User } from 'src/app/models/User';
 import { UserParams } from 'src/app/models/UserParams';
 import { AccountService } from 'src/app/_services/account.service';
 import { MembersService } from 'src/app/_services/members.service';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-member-list',
   templateUrl: './member-list.component.html',
-  styleUrls: ['./member-list.component.less']
+  styleUrls: ['./member-list.component.less'],
+  standalone: true,
+  imports: [FormsModule]
 })
 export class MemberListComponent implements OnInit {
 

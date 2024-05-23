@@ -1,11 +1,13 @@
 import { Component, Input, OnInit, Self } from '@angular/core';
-import { ControlValueAccessor, NgControl } from '@angular/forms';
+import { ControlValueAccessor, NgControl, ReactiveFormsModule } from '@angular/forms';
 import { BsDaterangepickerConfig } from 'ngx-bootstrap/datepicker';
 
 @Component({
   selector: 'app-date-input',
   templateUrl: './date-input.component.html',
-  styleUrls: ['./date-input.component.less']
+  styleUrls: ['./date-input.component.less'],
+  standalone: true,
+  imports: [ReactiveFormsModule]
 })
 export class DateInputComponent implements ControlValueAccessor {
   @Input() label: string;

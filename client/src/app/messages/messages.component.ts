@@ -3,11 +3,14 @@ import { Message } from '../models/message';
 import { Pagination } from '../models/pagination';
 import { ConfirmService } from '../_services/confirm.service';
 import { MessageService } from '../_services/message.service';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-messages',
   templateUrl: './messages.component.html',
-  styleUrls: ['./messages.component.less']
+  styleUrls: ['./messages.component.less'],
+  standalone: true,
+  imports: [FormsModule]
 })
 export class MessagesComponent implements OnInit {
   messages: Message[];

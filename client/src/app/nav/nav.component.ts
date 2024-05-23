@@ -6,7 +6,8 @@ import { AccountService } from '../_services/account.service';
 @Component({
   selector: 'app-nav',
   templateUrl: './nav.component.html',
-  styleUrls: ['./nav.component.less']
+  styleUrls: ['./nav.component.less'],
+  standalone: true
 })
 export class NavComponent implements OnInit {
   model: any = {}

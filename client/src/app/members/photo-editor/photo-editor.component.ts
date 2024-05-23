@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { FileUploader } from 'ng2-file-upload';
+import { FileUploadModule, FileUploader } from 'ng2-file-upload';
 import { take } from 'rxjs/operators';
 import { Member } from 'src/app/models/member';
 import { Photo } from 'src/app/models/photo';
@@ -7,11 +7,14 @@ import { User } from 'src/app/models/User';
 import { AccountService } from 'src/app/_services/account.service';
 import { MembersService } from 'src/app/_services/members.service';
 import { environment } from 'src/environments/environment';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-photo-editor',
   templateUrl: './photo-editor.component.html',
-  styleUrls: ['./photo-editor.component.less']
+  styleUrls: ['./photo-editor.component.less'],
+  standalone: true,
+  imports: [CommonModule, FileUploadModule]
 })
 export class PhotoEditorComponent implements OnInit {
   @Input() member: Member | undefined;
