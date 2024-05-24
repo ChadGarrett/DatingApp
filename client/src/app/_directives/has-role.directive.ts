@@ -1,6 +1,6 @@
 import { Directive, Input, OnInit, TemplateRef, ViewContainerRef } from '@angular/core';
 import { take } from 'rxjs/operators';
-import { User } from '../models/User';
+import { User } from '../models/user';
 import { AccountService } from '../_services/account.service';
 
 @Directive({

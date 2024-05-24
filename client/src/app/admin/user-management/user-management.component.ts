@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { RolesModalComponent } from 'src/app/modals/roles-modal/roles-modal.component';
-import { User } from 'src/app/models/User';
+import { User } from 'src/app/models/user';
 import { AdminService } from 'src/app/_services/admin.service';
 
 @Component({

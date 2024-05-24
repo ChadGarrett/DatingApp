@@ -5,7 +5,7 @@ import { BehaviorSubject } from 'rxjs';
 import { take } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
 import { Message } from '../models/message';
-import { User } from '../models/User';
+import { User } from '../models/user';
 import { Group } from '../models/group';
 import { getPaginatedResult, getPaginationHeaders } from './paginationHelper';
 

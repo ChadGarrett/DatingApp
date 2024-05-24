@@ -1,11 +1,12 @@
 import { Component, Input, OnInit, Self } from '@angular/core';
-import { ControlValueAccessor, NgControl } from '@angular/forms';
+import { ControlValueAccessor, FormsModule, NgControl, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-text-input',
   templateUrl: './text-input.component.html',
   styleUrls: ['./text-input.component.less'],
-  standalone: true
+  standalone: true,
+  imports: [ReactiveFormsModule]
 })
 export class TextInputComponent implements ControlValueAccessor {
   @Input() label: string;

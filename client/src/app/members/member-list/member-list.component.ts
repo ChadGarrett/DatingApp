@@ -3,7 +3,7 @@ import { Observable, of } from 'rxjs';
 import { take } from 'rxjs/operators';
 import { Member } from 'src/app/models/member';
 import { Pagination } from 'src/app/models/pagination';
-import { User } from 'src/app/models/User';
+import { User } from 'src/app/models/user';
 import { UserParams } from 'src/app/models/UserParams';
 import { AccountService } from 'src/app/_services/account.service';
 import { MembersService } from 'src/app/_services/members.service';

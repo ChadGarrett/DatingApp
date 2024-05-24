@@ -1,17 +1,16 @@
-import { Injectable } from '@angular/core';
-import { HttpRequest, HttpHandler, HttpEvent, HttpInterceptor } from '@angular/common/http';
-import { Observable, throwError } from 'rxjs';
+import { inject } from '@angular/core';
+import { HttpInterceptorFn } from '@angular/common/http';
 import { NavigationExtras, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { catchError } from 'rxjs/operators';
 
-@Injectable()
-export class ErrorInterceptor implements HttpInterceptor {
+export const errorInterceptor: HttpInterceptorFn = (req, next) => {
 
-  constructor(private router: Router, private toastr: ToastrService) { }
+  const router = inject(Router);
+  const toastr = inject(ToastrService);
 
-  intercept(request: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
-    return next.handle(request).pipe(
+
+    return next(req).pipe(
       catchError(error => {
         if (error) {
           switch (error.status) {
@@ -25,32 +24,31 @@ export class ErrorInterceptor implements HttpInterceptor {
                 }
                 throw modelStateErrors.flat();
               } else if (typeof(error.error) === 'object') {
-                this.toastr.error(error.statusText, error.status);
+                toastr.error(error.statusText, error.status);
               } else {
-                this.toastr.error(error.error, error.status);
+                toastr.error(error.error, error.status);
               }
               break
               
             case 401:
-              this.toastr.error(error.statusText, error.status);
+              toastr.error(error.statusText, error.status);
               break
 
             case 404:
-              this.router.navigateByUrl("/not-found");
+              router.navigateByUrl("/not-found");
               break
 
             case 500:
               const navigationExtras: NavigationExtras = {state: {error: error.error}}
-              this.router.navigateByUrl("/server-error", navigationExtras);
+              router.navigateByUrl("/server-error", navigationExtras);
               break
 
             default:
-              this.toastr.error("Something unexpected happened.");
+              toastr.error("Something unexpected happened.");
               console.log(error);
           }
         }
-        return throwError(error);
+        throw error(error);
       })
     )
-  }
-}
+};

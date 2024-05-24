@@ -1,31 +1,27 @@
-import { Injectable } from '@angular/core';
-import { HttpRequest, HttpHandler, HttpEvent, HttpInterceptor } from '@angular/common/http';
+import { Injectable, inject } from '@angular/core';
+import { HttpRequest, HttpHandler, HttpEvent, HttpInterceptor, HttpInterceptorFn } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { AccountService } from '../_services/account.service';
-import { User } from '../models/User';
+import { User } from '../models/user';
 import { take } from 'rxjs/operators';
 
-@Injectable()
-export class JwtInterceptor implements HttpInterceptor {
+export const jwtInterceptor: HttpInterceptorFn = (req, next) => {
 
-  constructor(private accountService: AccountService) {}
+  const accountService = inject(AccountService);
 
-  intercept(request: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
-    let currentUser: User = {} as User;
+  let currentUser: User = {} as User;
 
-    this.accountService.currentUser$.pipe(take(1)).subscribe(user => {
-      currentUser = user;
+  accountService.currentUser$.pipe(take(1)).subscribe(user => {
+    currentUser = user;
+  });
+
+  if (currentUser) {
+    req = req.clone({
+      setHeaders: {
+        Authorization: `Bearer ${currentUser.token}`
+      }
     });
-
-
-    if (currentUser) {
-      request = request.clone({
-        setHeaders: {
-          Authorization: `Bearer ${currentUser.token}`
-        }
-      });
-    }
-
-    return next.handle(request);
   }
+
+  return next(req);
 }

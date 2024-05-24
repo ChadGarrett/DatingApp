@@ -1,9 +1,9 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { ReplaySubject } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
-import { User } from '../models/User';
+import { User } from '../models/user';
 import { PresenceService } from './presence.service';
 
 
@@ -11,12 +11,13 @@ import { PresenceService } from './presence.service';
   providedIn: 'root'
 })
 export class AccountService {
+  private http = inject(HttpClient);
   baseUrl = environment.apiUrl;
 
   private currentUserSource = new ReplaySubject<User>(1);
   currentUser$ = this.currentUserSource.asObservable();
-
-  constructor(private http: HttpClient, private presence: PresenceService) { }
+  
+  private presenceService = inject(PresenceService);
 
   login(model: any) {
     return this.http.post<User>(this.baseUrl + 'account/login', model).pipe(
@@ -24,7 +25,7 @@ export class AccountService {
         const user = response;
         if (user) {
           this.setCurrentUser(user);
-          this.presence.createHubConnection(user);
+          this.presenceService.createHubConnection(user);
         }
       })
     )
@@ -33,7 +34,7 @@ export class AccountService {
   logout(): void {
     localStorage.removeItem('user');
     this.currentUserSource.next(undefined);
-    this.presence.stopHubConnection();
+    this.presenceService.stopHubConnection();
   }
 
   register(model: any) {
@@ -41,7 +42,7 @@ export class AccountService {
       map((user: User) => {
         if (user) {
           this.setCurrentUser(user);
-          this.presence.createHubConnection(user);
+          this.presenceService.createHubConnection(user);
         }
         return user;
       })

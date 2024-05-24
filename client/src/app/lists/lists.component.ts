@@ -2,11 +2,14 @@ import { Component, OnInit } from '@angular/core';
 import { Member } from '../models/member';
 import { Pagination } from '../models/pagination';
 import { MembersService } from '../_services/members.service';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-lists',
   templateUrl: './lists.component.html',
-  styleUrls: ['./lists.component.less']
+  styleUrls: ['./lists.component.less'],
+  standalone: true,
+  imports: [FormsModule]
 })
 export class ListsComponent implements OnInit {
   members: Partial<Member[]>;

@@ -25,8 +25,8 @@
             </ul>
 
             <div *ngIf="(accountService.currentUser$ | async) as user" class="dropdown" dropdown>
-                <img src="{{ user.photoUrl || './assets/user.png' }}" alt="{{ user.username }}" class="mr-2">
-                <a class="dropdown-toggle text-light" dropdownToggle>Welcome {{ user.knownAscal || user.username | titlecase }}</a>
+                <img src="{{ user.photoUrl || './assets/user.png' }}" alt="{{ user.username }}" class="me-2">
+                <a class="dropdown-toggle text-light ms-2 text-decoration-none" dropdownToggle>Welcome {{ user.knownAscal || user.username | titlecase }}</a>
                 <div class="dropdown-menu mt-3" *dropdownMenu>
                     <a routerLink="/member/edit" class="dropdown-item">Edit profile</a>
                     <div class="dropdown-divider"></div>
@@ -39,14 +39,14 @@
                 <input 
                 name="username"
                 [(ngModel)]="model.username"
-                class="form-control mr-2" 
+                class="form-control me-2" 
                 type="text" 
                 placeholder="Username">
 
                 <input 
                 name="password"
                 [(ngModel)]="model.password"
-                class="form-control mr-2" 
+                class="form-control me-2" 
                 type="password" 
                 placeholder="Password">
 

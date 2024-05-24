@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { BsModalRef } from 'ngx-bootstrap/modal';
-import { User } from 'src/app/models/User';
+import { User } from 'src/app/models/user';
 
 @Component({
   selector: 'app-roles-modal',

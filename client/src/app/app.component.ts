@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { User } from './models/User';
+import { User } from './models/user';
 import { AccountService } from './_services/account.service';
 import { PresenceService } from './_services/presence.service';
 import { NgxSpinnerModule } from 'ngx-spinner';
