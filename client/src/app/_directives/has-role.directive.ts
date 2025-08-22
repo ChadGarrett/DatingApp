@@ -1,35 +1,23 @@
-import { Directive, Input, OnInit, TemplateRef, ViewContainerRef } from '@angular/core';
+import { Directive, Input, OnInit, TemplateRef, ViewContainerRef, inject } from '@angular/core';
 import { take } from 'rxjs/operators';
 import { User } from '../models/user';
 import { AccountService } from '../_services/account.service';
 
 @Directive({
-  selector: '[appHasRole]'
+  selector: '[appHasRole]',
+  standalone: true
 })
 export class HasRoleDirective implements OnInit {
-  @Input() appHasRole: string[];
+  @Input() appHasRole: string[] = [];
+  private accountService = inject(AccountService);
+  private viewContainerRef = inject(ViewContainerRef);
+  private templateRef = inject(TemplateRef);
 
-  user: User;
-
-  constructor(private viewContainer: ViewContainerRef, 
-    private templateRef: TemplateRef<any>,
-    private accountService: AccountService) {
-      this.accountService.currentUser$.pipe(take(1)).subscribe(user => {
-        this.user = user;
-      });
-     }
-     
   ngOnInit(): void {
-    if (this.user == null || !this.user?.roles) {
-      this.viewContainer.clear();
-      return;
-    }
-
-    if (this.user?.roles.some(r => this.appHasRole.includes(r))) {
-      this.viewContainer.createEmbeddedView(this.templateRef);
+    if (this.accountService.roles()?.some((r: string) => this.appHasRole.includes(r))) {
+      this.viewContainerRef.createEmbeddedView(this.templateRef);
     } else {
-      this.viewContainer.clear();
+      this.viewContainerRef.clear();
     }
   }
-
 }

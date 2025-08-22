@@ -1,29 +1,33 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { AccountService } from '../_services/account.service';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { HasRoleDirective } from '../_directives/has-role.directive';
 
 @Component({
   selector: 'app-nav',
   templateUrl: './nav.component.html',
   styleUrls: ['./nav.component.less'],
   standalone: true,
-  imports: [CommonModule, FormsModule]
+  imports: [CommonModule, FormsModule, HasRoleDirective]
 })
-export class NavComponent implements OnInit {
+export class NavComponent {
   model: any = {}
-
-  constructor(public accountService: AccountService, private router: Router, private toastr: ToastrService) { }
-
-  ngOnInit(): void { }
+  accountService = inject(AccountService);
+  private router = inject(Router);
+  private toastr = inject(ToastrService);
 
   login() {
-    this.accountService.login(this.model).subscribe(response => {
-      this.router.navigateByUrl('/members');
-    }, error => {
-      console.log(error);
+    this.accountService.login(this.model).subscribe({
+      next: _ => {
+        this.router.navigateByUrl('/members');
+      },
+      error: error => {
+        console.log(error);
+        this.toastr.error(error.error)
+      }
     });
   }
 

@@ -2,6 +2,8 @@ import { ChangeDetectionStrategy, Component, Input, OnInit, ViewChild } from '@a
 import { FormsModule, NgForm } from '@angular/forms';
 import { Message } from 'src/app/models/message';
 import { MessageService } from 'src/app/_services/message.service';
+import { CommonModule } from '@angular/common';
+import { TimeagoModule } from 'ngx-timeago';
 
 @Component({
   selector: 'app-member-messages',
@@ -9,7 +11,7 @@ import { MessageService } from 'src/app/_services/message.service';
   styleUrls: ['./member-messages.component.less'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
-  imports: [FormsModule]
+  imports: [FormsModule, CommonModule, TimeagoModule]
 })
 export class MemberMessagesComponent implements OnInit {
    @Input() messages: Message[];

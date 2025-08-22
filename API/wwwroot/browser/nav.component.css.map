@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/nav/Users/chadgarrett/Projects/DatingApp/client/src/app/nav/nav.component.less"],
+  "sourcesContent": [".dropdown-toggle, .dropdown-item {\n    cursor: pointer;\n}\n\nimg {\n    max-height: 50px;\n    border: 2px solid white;\n    display: inline;\n}"],
+  "mappings": ";AAAA,CAAA;AAAkB,CAAA;AACd,UAAA;;AAGJ;AACI,cAAA;AACA,UAAA,IAAA,MAAA;AACA,WAAA;;",
+  "names": []
+}

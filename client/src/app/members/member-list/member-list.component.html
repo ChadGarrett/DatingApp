@@ -17,9 +17,12 @@
         <div class="d-flex px-2">
             <label>Show: </label>
             <select name="gender" style="width: 130px;" class="form-control ms-1" [(ngModel)]="userParams.gender">
-                <option *ngFor="let gender of genderList" [value]="gender.value">
-                    {{ gender.displayValue }}
-                </option>
+                @for (gender of genderList; track gender.value) {
+                    <option [value]="gender.value">
+                        {{gender.displayValue}}
+                    </option>
+                }
+
             </select>
         </div>
 
@@ -49,21 +52,26 @@
 </div>
 
 <div class="row">
-    <div class="col-2" *ngFor="let member of members">
-        <app-member-card [member]="member"></app-member-card>
-    </div>
+    @for (member of members; track member.id) {
+        <div class="col-2">
+            <app-member-card [member]="member"></app-member-card>
+        </div>
+    }
+    
 </div>
 
-<div class="d-flex justify-content-center" *ngIf="pagination">
-    <pagination 
-        [boundaryLinks]="true" 
-        [totalItems]="pagination.totalItems" 
-        [itemsPerPage]="pagination.itemsPerPage"
-        [(ngModel)]="pagination.currentPage" 
-        (pageChanged)="pagedChanged($event)" 
-        previousText="&lsaquo;"
-        nextText="&rsaquo;" 
-        firstText="&laquo;" 
-        lastText="&raquo;">
-    </pagination>
-</div>
+@if (pagination) {
+    <div class="d-flex justify-content-center">
+        <pagination 
+            [boundaryLinks]="true" 
+            [totalItems]="pagination.totalItems" 
+            [itemsPerPage]="pagination.itemsPerPage"
+            [(ngModel)]="pagination.currentPage" 
+            (pageChanged)="pagedChanged($event)" 
+            previousText="&lsaquo;"
+            nextText="&rsaquo;" 
+            firstText="&laquo;" 
+            lastText="&raquo;">
+        </pagination>
+    </div>
+}

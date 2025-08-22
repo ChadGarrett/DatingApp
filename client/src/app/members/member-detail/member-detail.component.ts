@@ -1,79 +1,73 @@
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
-import { NgxGalleryAnimation, NgxGalleryImage, NgxGalleryOptions } from '@kolkov/ngx-gallery';
-import { TabDirective, TabsModule, TabsetComponent } from 'ngx-bootstrap/tabs';
-import { take } from 'rxjs/operators';
+import { Component, OnInit, ViewChild, inject } from '@angular/core';
+import { MembersService } from 'src/app/_services/members.service';
+import { ActivatedRoute } from '@angular/router';
 import { Member } from 'src/app/models/member';
+import { TabsModule, TabDirective, TabsetComponent } from 'ngx-bootstrap/tabs';
+import { GalleryItem, GalleryModule, ImageItem } from 'ng-gallery';
 import { Message } from 'src/app/models/message';
 import { User } from 'src/app/models/user';
 import { AccountService } from 'src/app/_services/account.service';
-import { MembersService } from 'src/app/_services/members.service';
+import { TimeagoModule } from 'ngx-timeago';
+import { CommonModule, DatePipe } from '@angular/common';
 import { MessageService } from 'src/app/_services/message.service';
 import { PresenceService } from 'src/app/_services/presence.service';
+import { Router } from '@angular/router';
+import { MemberMessagesComponent } from '../member-messages/member-messages.component';
 
 @Component({
   selector: 'app-member-detail',
   templateUrl: './member-detail.component.html',
   styleUrls: ['./member-detail.component.less'],
   standalone: true,
-  imports: [TabsModule]
+  imports: [TabsModule, GalleryModule, TimeagoModule, DatePipe, MemberMessagesComponent, CommonModule]
 })
-export class MemberDetailComponent implements OnInit, OnDestroy {
-  galleryOptions: NgxGalleryOptions[] = [];
-  galleryImages: NgxGalleryImage[] = [];
-  @ViewChild('memberTabs', {static: true}) memberTabs: TabsetComponent;
-  activeTab: TabDirective;
+export class MemberDetailComponent implements OnInit {
+  images: GalleryItem[] = [];
+  @ViewChild('memberTabs', { static: true }) memberTabs?: TabsetComponent;
+  activeTab?: TabDirective;
   messages: Message[] = [];
   user: User;
 
   member: Member = {} as Member;
 
+  private memberService = inject(MembersService);
+
   constructor(
-    private route: ActivatedRoute, 
+    private route: ActivatedRoute,
     private messageService: MessageService,
     public presence: PresenceService,
     private accountService: AccountService,
-    private router: Router) { 
-      this.accountService.currentUser$.pipe(take(1)).subscribe(user => this.user = user);
-      this.router.routeReuseStrategy.shouldReuseRoute = () => false;
-    }
+    private router: Router) {
+    this.accountService.currentUser$.pipe(take(1)).subscribe(user => this.user = user);
+    this.router.routeReuseStrategy.shouldReuseRoute = () => false;
+  }
 
   ngOnInit(): void {
-    this.route.data.subscribe(data => {
-      this.member = data.member;
-    })
-
-    this.route.queryParams.subscribe(params => {
-      params.tab ? this.selectTab(params.tab) : this.selectTab(0);
-    })
-
-    this.galleryOptions = [
-      {
-        width: '500px',
-        height: '500px',
-        imagePercent: 100,
-        thumbnailsColumns: 4,
-        imageAnimation: NgxGalleryAnimation.Slide,
-        preview: false
+    this.route.data.subscribe({
+      next: data => {
+        this.member = data['member'];
+        this.member && this.member.photos.map(p => {
+          this.images.push(new ImageItem({ src: p.url, thumb: p.url }))
+        })
       }
-    ]
-    
-    this.galleryImages = this.getImages();
+    })
+
+    this.route.queryParams.subscribe({
+      next: params => {
+        params['tab'] && this.selectTab(params['tab'])
+      }
+    })
   }
 
   ngOnDestroy(): void {
     this.messageService.stopHubConnection();
   }
 
-  getImages(): NgxGalleryImage[] {
-    const imageUrls = [];
+  getImages(): GalleryItem[] {
+    const imageUrls: GalleryItem[] = [];
 
     for (const photo of this.member.photos) {
-      imageUrls.push({
-        small: photo?.url,
-        medium: photo?.url,
-        large: photo?.url,
-      });
+      imageUrls.push(new ImageItem({ src: photo.url, thumb: photo.url }));
     }
 
     return imageUrls
